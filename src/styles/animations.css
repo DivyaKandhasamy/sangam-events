@@ -1,0 +1,42 @@
+/*
+ * Reveal elements start hidden only when JavaScript is running (the "js"
+ * class is added by an inline script in the layout). Without JS, or if GSAP
+ * fails, everything stays visible. A safety timer in SmoothScroll also adds
+ * "reveal-ready" which forces visibility.
+ */
+.js [data-reveal],
+.js [data-reveal-image] { opacity: 0; }
+
+.js.reveal-ready [data-reveal],
+.js.reveal-ready [data-reveal-image] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+
+.hover-zoom img { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .hover-zoom:hover img { transform: scale(1.04); }
+}
+
+.link-underline { position: relative; }
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after { transform: scaleX(1); }
+
+@keyframes scroll-cue {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; opacity: 0.5; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+}
+.scroll-cue { animation: scroll-cue 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal-image] { opacity: 1; }
+  .scroll-cue { animation: none; }
+  .hover-zoom img, .link-underline::after { transition: none; }
+}
