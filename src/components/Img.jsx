@@ -47,7 +47,7 @@ export default function Img({
         sizes={sizes}
         quality={quality}
         priority={priority}
-        loading={priority ? undefined : "lazy"}
+        loading={priority ? "eager" : "lazy"}
         fetchPriority={fetchPriority || (priority ? "high" : "auto")}
         onError={(event) => {
           setFailed(true);

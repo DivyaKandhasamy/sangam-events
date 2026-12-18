@@ -17,15 +17,12 @@ export default function Hero() {
   useEffect(() => {
     const connection = navigator.connection;
     const updateVideoEligibility = () => {
-      const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
-      setCanPlayVideo(!isSmallScreen && !connection?.saveData);
+      setCanPlayVideo(!connection?.saveData);
     };
 
     updateVideoEligibility();
-    window.addEventListener("resize", updateVideoEligibility);
     connection?.addEventListener?.("change", updateVideoEligibility);
     return () => {
-      window.removeEventListener("resize", updateVideoEligibility);
       connection?.removeEventListener?.("change", updateVideoEligibility);
     };
   }, []);
