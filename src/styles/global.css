@@ -11,8 +11,8 @@
   --color-line: #39342c;
   --color-night: #211d17;
 
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: "Lato", system-ui, sans-serif;
+  --font-serif: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -29,7 +29,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.7;
   background: var(--color-ivory);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -37,9 +37,9 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -67,7 +67,7 @@ p { text-wrap: pretty; }
 .eyebrow {
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-gold);
   font-weight: 500;

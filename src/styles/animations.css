@@ -35,8 +35,25 @@
 }
 .scroll-cue { animation: scroll-cue 2.4s ease-in-out infinite; }
 
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js [data-reveal-image] { opacity: 1; }
   .scroll-cue { animation: none; }
   .hover-zoom img, .link-underline::after { transition: none; }
+  .marquee-wrapper { overflow-x: auto; }
+  .marquee-track { animation: none; will-change: auto; }
 }

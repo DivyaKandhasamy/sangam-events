@@ -15,10 +15,24 @@ export default function SmoothScroll({ children }) {
     // Safety net: if animations fail to initialise, show everything.
     const safety = window.setTimeout(() => root.classList.add("reveal-ready"), 6000);
     window.__sangamReady = () => window.clearTimeout(safety);
+    const refreshScrollTrigger = () => ScrollTrigger.refresh();
+    window.__sangamRefreshScrollTrigger = refreshScrollTrigger;
+    window.addEventListener("load", refreshScrollTrigger, { once: true });
+    if (document.readyState === "complete") refreshScrollTrigger();
+
+    const cleanupRefresh = () => {
+      window.removeEventListener("load", refreshScrollTrigger);
+      if (window.__sangamRefreshScrollTrigger === refreshScrollTrigger) {
+        window.__sangamRefreshScrollTrigger = undefined;
+      }
+    };
 
     if (reduced) {
       root.classList.add("reveal-ready");
-      return () => window.clearTimeout(safety);
+      return () => {
+        window.clearTimeout(safety);
+        cleanupRefresh();
+      };
     }
 
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -31,6 +45,7 @@ export default function SmoothScroll({ children }) {
 
     return () => {
       window.clearTimeout(safety);
+      cleanupRefresh();
       gsap.ticker.remove(tick);
       lenis.destroy();
       window.__lenis = undefined;

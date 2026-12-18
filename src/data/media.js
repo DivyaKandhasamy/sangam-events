@@ -4,36 +4,30 @@
  * and nothing else needs to change. These are placeholder stock assets,
  * not Sangam Events projects.
  */
-const unsplash = (id, width = 1600) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
-
 export const media = {
   heroVideo: "../media/hero-1.mp4",
-  heroFallback: unsplash("photo-1519741497674-611481863552", 2000),
-  lighting: "../media/service-4.jpg",
-  decor: "../media/service-1.jpg",
-  furniture: "../media/service-2.jpg",
-  sounds: "../media/service-3.jpg",
-  // Before / after decoration videos. Leave empty until real clips are added,
-  // e.g. "/media/before.mp4" and "/media/after.mp4" (same length works best).
-  beforeAfter: {
-    before: "",
-    after: "",
-    beforePoster: "",
-    afterPoster: "",
-  },
-  heroStrip: [
-    "../media/service-1.jpg",
-    "../media/service-2.jpg",
-    "../media/service-3.jpg",
-    "../media/service-4.jpg",
+  heroFallback: "../media/img1.webp",
+  lighting: "../media/service-4.webp",
+  decor: "../media/service-1.webp",
+  furniture: "../media/service-2.webp",
+  // Set video to e.g. "/media/showcase.mp4" when available.
+  showcase: { video: "../media/demo.mp4" },
+  carousel: [
+    { src: "../media/c1.webp", alt: "Wedding stage decorated with flowers and soft draping" },
+    { src: "../media/c2.webp", alt: "Celebration table arranged with candles and place settings" },
+    { src: "../media/c3.webp", alt: "Outdoor wedding entrance framed by a floral arch" },
+    { src: "../media/c4.webp", alt: "Event venue illuminated with warm ambient lighting" },
+    { src: "../media/c6.webp", alt: "Banquet hall prepared with tables and event furniture" },
+    {src: "../media/c7.webp", alt: "Wedding ceremony setup with floral arrangements and seating" },
+    {src: "../media/c8.webp", alt: "Elegant wedding reception table with floral centerpiece" },
+    {src: "../media/c9.webp", alt: "Outdoor wedding ceremony with floral arch and seating" },
   ],
   gallery: [
-    { src: "../media/img1.jpg", alt: "Wedding stage with floral decor", ratio: "wide" },
-    { src: "../media/img2.jpg", alt: "Elegant table styling with candles", ratio: "portrait" },
-    { src: "../media/img3.jpg", alt: "Floral arch at an outdoor celebration", ratio: "portrait" },
-    { src: "../media/img4.jpg", alt: "Venue lit with warm ambient light", ratio: "wide" },
-    { src: "../media/img5.jpg", alt: "Reception seating arrangement", ratio: "portrait" },
-    { src: "../media/img6.jpg", alt: "Banquet hall with styled furniture", ratio: "wide" },
+    { src: "../media/img1.webp", alt: "Wedding stage decoration with a floral backdrop", ratio: "wide" },
+    { src: "../media/img2.webp", alt: "Event table styling with candles and place settings", ratio: "portrait" },
+    { src: "../media/img3.webp", alt: "Floral arch at an outdoor wedding celebration", ratio: "portrait" },
+    { src: "../media/img4.webp", alt: "Event venue with warm ambient lighting", ratio: "wide" },
+    { src: "../media/img5.webp", alt: "Reception seating arranged for a celebration", ratio: "portrait" },
+    { src: "../media/img6.webp", alt: "Banquet hall arranged with event furniture and seating", ratio: "wide" },
   ],
 };

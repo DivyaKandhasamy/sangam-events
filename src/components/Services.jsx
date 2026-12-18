@@ -10,28 +10,21 @@ const services = [
     title: "Decor",
     text: "Beautifully styled settings that transform spaces and create a memorable atmosphere.",
     image: media.decor,
-    alt: "Wedding stage decoration with flowers and drapes",
+    alt: "Wedding stage decoration in Mysore with flowers and drapes",
     tone: "bg-ivory",
   },
   {
     title: "Furniture",
     text: "Carefully selected furniture and seating arrangements that bring comfort and character to an event.",
     image: media.furniture,
-    alt: "Elegant event seating and lounge furniture",
+    alt: "Elegant event furniture and seating",
     tone: "bg-champagne",
   },
   {
-    title: "Sounds",
-    text: "Sound solutions that bring energy, clarity, and atmosphere to every celebration.",
-    image: media.sounds,
-    alt: "Professional event sound system on stage",
-    tone: "bg-ivory",
-  },
-  {
-    title: "Lightings",
-    text: "Thoughtful lighting that enhances the setting and creates the right mood for every moment.",
+    title: "Sounds & Lightings",
+    text: "Coordinated sound and lighting that bring clarity, energy, and atmosphere to every celebration.",
     image: media.lighting,
-    alt: "Illuminated event stage with warm lighting",
+    alt: "Event sound and lighting setup on an illuminated stage",
     tone: "bg-champagne",
   },
 ];
@@ -52,7 +45,7 @@ export default function Services() {
       <div className="mx-auto max-w-[1180px]">
         <header className="mx-auto max-w-2xl text-center">
           <p data-reveal data-head className="eyebrow">What We Create</p>
-          <h2 data-reveal data-head className="mt-5 text-4xl font-light md:text-5xl">
+          <h2 data-reveal data-head className="mt-5 text-3xl font-medium md:text-5xl">
             Everything Comes Together Beautifully.
           </h2>
           <p data-reveal data-head className="mt-6 text-muted">
@@ -79,8 +72,8 @@ export default function Services() {
                       imageFirst ? "md:order-2" : ""
                     }`}
                   >
-                    <p className="eyebrow">{String(i + 1).padStart(2, "0")} / 04</p>
-                    <h3 className="mt-4 text-4xl font-light md:text-5xl">{service.title}</h3>
+                    <p className="eyebrow">{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</p>
+                    <h3 className="mt-4 text-3xl font-medium md:text-5xl">{service.title}</h3>
                     <span className="mt-6 block h-px w-14 bg-gold" />
                     <p className="mt-6 max-w-sm text-[0.95rem] text-muted md:text-base">{service.text}</p>
                   </div>
@@ -90,7 +83,11 @@ export default function Services() {
                       imageFirst ? "md:order-1" : ""
                     }`}
                   >
-                    <Img src={service.image} alt={service.alt} />
+                    <Img
+                      src={service.image}
+                      alt={service.alt}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
                   </div>
                 </div>
               </article>

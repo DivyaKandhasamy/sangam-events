@@ -57,7 +57,7 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={(e) => go(e, "#home")}
-          className={`font-serif text-2xl tracking-wide transition-colors duration-500 md:text-[1.7rem] ${
+          className={`text-2xl font-semibold tracking-tight transition-colors duration-500 md:text-[1.7rem] ${
             onDark ? "text-ivory" : "text-ink"
           }`}
         >
@@ -81,9 +81,10 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-4">
-          <button
-            type="button"
-            disabled
+          <a
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`hidden border px-6 py-2.5 text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-300 sm:inline-block ${
               onDark
                 ? "border-ivory/70 text-ivory hover:bg-ivory hover:text-ink"
@@ -91,7 +92,7 @@ export default function Navbar() {
             }`}
           >
             WhatsApp
-          </button>
+          </a>
 
           <button
             type="button"
@@ -136,20 +137,21 @@ export default function Navbar() {
               <a
                 href={item.href}
                 onClick={(e) => go(e, item.href)}
-                className="font-serif text-4xl text-ink"
+                className="text-4xl font-medium text-ink"
               >
                 {item.label}
               </a>
             </li>
           ))}
           <li className="pt-4">
-            <button
-              type="button"
-              disabled
+            <a
+              href={business.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block border border-ink px-8 py-3.5 text-xs tracking-[0.2em] uppercase text-ink transition-colors hover:bg-ink hover:text-ivory"
             >
               Chat on WhatsApp
-            </button>
+            </a>
           </li>
         </ul>
       </div>

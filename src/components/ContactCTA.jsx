@@ -16,7 +16,7 @@ export default function ContactCTA() {
       <div className="mx-auto max-w-3xl text-center">
         <div>
           <p data-reveal data-head className="eyebrow">Let&apos;s Create Something Beautiful</p>
-          <h2 data-reveal data-head className="mt-5 text-4xl font-light md:text-5xl">
+          <h2 data-reveal data-head className="mt-5 text-3xl font-medium md:text-5xl">
             Let&apos;s Make Your Celebration Unforgettable.
           </h2>
           <p data-reveal data-head className="mx-auto mt-6 max-w-md text-muted md:text-lg">
@@ -24,15 +24,16 @@ export default function ContactCTA() {
             remembering.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <button
-              type="button"
-              disabled
+            <a
+              href={business.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               data-reveal
               data-head
               className="inline-block bg-night px-8 py-4 text-center text-[0.75rem] tracking-[0.2em] text-ivory uppercase transition-colors duration-300 hover:bg-gold hover:text-night"
             >
               Chat with us on WhatsApp
-            </button>
+            </a>
             <a
               data-reveal
               data-head

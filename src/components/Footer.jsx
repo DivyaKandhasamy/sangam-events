@@ -10,8 +10,31 @@ export default function Footer() {
     <footer className="bg-night px-6 pt-20 pb-10 text-ivory md:px-10">
       <div className="mx-auto grid max-w-[1180px] gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-serif text-3xl">{business.name}</p>
+          <p className="text-3xl font-semibold tracking-tight">{business.name}</p>
           <p className="mt-4 max-w-xs text-sm text-ivory/70">{business.tagline}</p>
+          <a
+            href="https://www.instagram.com/sangam_events_weddings?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sangam Events on Instagram"
+            className="mt-5 inline-flex text-ivory/75 transition-colors duration-300 hover:text-gold-soft"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".75" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
         </div>
 
         <div>
@@ -62,7 +85,9 @@ export default function Footer() {
               <a href={business.phoneHref} className={linkClass}>{business.phoneDisplay}</a>
             </li>
             <li>
-              <span className={linkClass}>WhatsApp</span>
+              <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                WhatsApp
+              </a>
             </li>
           </ul>
         </div>

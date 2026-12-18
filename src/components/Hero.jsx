@@ -1,15 +1,33 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { media } from "@/data/media";
+import { business } from "@/data/business";
 import { useReveal } from "@/hooks/useReveal";
 import { scrollToSection } from "@/hooks/scrollToSection";
 import Img from "@/components/Img";
 
 export default function Hero() {
   const scope = useRef(null);
+  const [canPlayVideo, setCanPlayVideo] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const showVideo = Boolean(media.heroVideo) && !videoFailed;
+  const showVideo = canPlayVideo && Boolean(media.heroVideo) && !videoFailed;
+
+  useEffect(() => {
+    const connection = navigator.connection;
+    const updateVideoEligibility = () => {
+      const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
+      setCanPlayVideo(!isSmallScreen && !connection?.saveData);
+    };
+
+    updateVideoEligibility();
+    window.addEventListener("resize", updateVideoEligibility);
+    connection?.addEventListener?.("change", updateVideoEligibility);
+    return () => {
+      window.removeEventListener("resize", updateVideoEligibility);
+      connection?.removeEventListener?.("change", updateVideoEligibility);
+    };
+  }, []);
 
   useReveal(scope, ({ gsap, mobile }) => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -18,7 +36,6 @@ export default function Hero() {
       .fromTo("[data-hero='line']", { opacity: 0, y: mobile ? 28 : 44 }, { opacity: 1, y: 0, duration: 1, stagger: 0.18 }, 0.55)
       .fromTo("[data-hero='text']", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 1.15)
       .fromTo("[data-hero='cta']", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 }, 1.4)
-      .fromTo("[data-hero='strip']", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 1.7)
       .fromTo("[data-hero='cue']", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 2.1);
   });
 
@@ -43,7 +60,7 @@ export default function Hero() {
             onError={() => setVideoFailed(true)}
           />
         ) : (
-          <Img src={media.heroFallback} alt="" eager aria-hidden="true" />
+          <Img src={media.heroFallback} alt="" eager fetchPriority="high" aria-hidden="true" />
         )}
         <div
           data-overlay
@@ -51,19 +68,22 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-6 pt-28 pb-28 md:px-10 md:pb-10">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-6 pt-28 pb-28 md:px-10">
         <p data-reveal data-hero="eyebrow" className="eyebrow !text-gold-soft">
           Event Design • Decor • Production
         </p>
 
-        <h1 className="mt-6 text-[2.6rem] leading-[1.04] font-light sm:text-5xl lg:text-[3.6rem] xl:text-[4.2rem]">
+        <h1 className="mt-6 text-[2.4rem] font-medium sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
           <span data-reveal data-hero="line" className="block lg:whitespace-nowrap">Creating Beautiful Moments,</span>
-          <span data-reveal data-hero="line" className="block italic text-gold-soft lg:whitespace-nowrap">Designed to Be Remembered.</span>
+          <span data-reveal data-hero="line" className="block text-gold-soft lg:whitespace-nowrap">Designed to Be Remembered.</span>
         </h1>
 
         <p data-reveal data-hero="text" className="mt-7 max-w-xl text-base text-ivory/85 md:text-lg">
           From thoughtfully designed spaces to beautiful lighting and sound, Sangam Events brings
           every celebration to life with creativity, elegance, and attention to detail.
+        </p>
+        <p data-reveal data-hero="text" className="mt-2 text-base text-ivory/85 md:text-lg">
+          Wedding and event decor in Mysore.
         </p>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -78,29 +98,16 @@ export default function Hero() {
           >
             Discover Our Work
           </a>
-          <button
-            type="button"
-            disabled
+          <a
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
             data-reveal data-hero="cta"
             className="inline-block border border-ivory/70 px-8 py-4 text-center text-[0.75rem] tracking-[0.2em] text-ivory uppercase transition-colors duration-300 hover:bg-ivory hover:text-night"
           >
             Let&apos;s Plan Your Event
-          </button>
+          </a>
         </div>
-      </div>
-
-      <div className="relative mx-auto hidden w-full max-w-[1400px] px-10 pb-24 md:block">
-        <ul className="flex gap-4">
-          {media.heroStrip.map((src, i) => (
-            <li
-              key={src}
-              data-reveal data-hero="strip"
-              className="aspect-[4/3] w-36 overflow-hidden border border-ivory/30 lg:w-44"
-            >
-              <Img src={src} alt={`Event decor preview ${i + 1}`} eager />
-            </li>
-          ))}
-        </ul>
       </div>
 
       <div

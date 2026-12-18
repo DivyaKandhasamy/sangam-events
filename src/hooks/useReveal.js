@@ -20,7 +20,11 @@ const isMobile = () =>
 export const useReveal = (scopeRef, build) => {
   useEffect(() => {
     const scope = scopeRef.current;
-    if (!scope || isReduced()) return undefined;
+    if (!scope) return undefined;
+    if (isReduced()) {
+      ScrollTrigger.refresh();
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       build({ gsap, mobile: isMobile() });

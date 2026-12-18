@@ -53,7 +53,7 @@ export default function WhyChooseUs() {
       <div className="mx-auto max-w-[900px]">
         <header className="max-w-3xl">
           <p data-reveal data-head className="eyebrow">The Difference Is in the Details</p>
-          <h2 data-reveal data-head className="mt-5 text-4xl font-light md:text-5xl">
+          <h2 data-reveal data-head className="mt-5 text-3xl font-medium md:text-5xl">
             Thoughtfully Created. Beautifully Brought Together.
           </h2>
         </header>
@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 data-reveal data-part className="text-3xl font-normal md:text-4xl">{point.title}</h3>
+              <h3 data-reveal data-part className="text-2xl font-medium md:text-4xl">{point.title}</h3>
               <p data-reveal data-part className="mt-4 max-w-lg text-[0.98rem] text-muted md:text-lg">
                 {point.text}
               </p>

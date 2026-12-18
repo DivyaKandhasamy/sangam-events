@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * Plain <img> with lazy loading, fixed aspect handled by the parent, and a
  * soft champagne placeholder if the temporary remote photo fails to load.
  */
-export default function Img({ src, alt, className = "", eager = false, ...rest }) {
+export default function Img({ src, alt, className = "", eager = false, onLoad, ...rest }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef(null);
 
@@ -35,6 +35,10 @@ export default function Img({ src, alt, className = "", eager = false, ...rest }
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={() => setFailed(true)}
+      onLoad={(event) => {
+        onLoad?.(event);
+        window.__sangamRefreshScrollTrigger?.();
+      }}
       className={`h-full w-full object-cover ${className}`}
       {...rest}
     />

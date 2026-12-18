@@ -1,9 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { media } from "@/data/media";
 import { useReveal, revealOnScroll } from "@/hooks/useReveal";
 import Img from "@/components/Img";
+
+const GalleryLightbox = dynamic(() => import("@/components/GalleryLightbox"));
 
 const spanFor = (ratio) =>
   ratio === "wide" ? "md:col-span-7 aspect-[3/2]" : "md:col-span-5 aspect-[4/5]";
@@ -60,7 +63,7 @@ export default function Gallery() {
       <div className="mx-auto max-w-[1280px]">
         <header className="mx-auto max-w-2xl text-center">
           <p data-reveal data-head className="eyebrow">A Collection of Moments</p>
-          <h2 data-reveal data-head className="mt-5 text-4xl font-light md:text-5xl">
+          <h2 data-reveal data-head className="mt-5 text-3xl font-medium md:text-5xl">
             Spaces That Stay With You.
           </h2>
           <p data-reveal data-head className="mt-6 text-muted">
@@ -78,60 +81,18 @@ export default function Gallery() {
                 aria-label={`View larger: ${item.alt}`}
                 className="hover-zoom block h-full w-full cursor-zoom-in overflow-hidden rounded-[15px]"
               >
-                <Img src={item.src} alt={item.alt} />
+                <Img
+                  src={item.src}
+                  alt={item.alt}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 58.333vw, 746px"
+                />
               </button>
             </li>
           ))}
         </ul>
-
-        <p className="mt-10 text-center text-xs tracking-[0.14em] text-muted uppercase">
-          Placeholder photography. Sangam Events project photos coming soon.
-        </p>
       </div>
 
-      {current && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image viewer"
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-night/95 p-4 md:p-10"
-          onClick={close}
-        >
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close image viewer"
-            className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center text-3xl text-ivory/80 transition-colors hover:text-gold-soft md:top-6 md:right-8"
-          >
-            ×
-          </button>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); step(-1); }}
-            aria-label="Previous image"
-            className="absolute left-2 flex h-11 w-11 items-center justify-center text-3xl text-ivory/80 transition-colors hover:text-gold-soft md:left-8"
-          >
-            ‹
-          </button>
-          <figure className="max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={current.src}
-              alt={current.alt}
-              className="max-h-[82vh] w-auto max-w-full rounded-[15px] object-contain"
-            />
-            <figcaption className="mt-3 text-center text-sm text-ivory/70">{current.alt}</figcaption>
-          </figure>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); step(1); }}
-            aria-label="Next image"
-            className="absolute right-2 flex h-11 w-11 items-center justify-center text-3xl text-ivory/80 transition-colors hover:text-gold-soft md:right-8"
-          >
-            ›
-          </button>
-        </div>
-      )}
+      {current && <GalleryLightbox current={current} close={close} step={step} />}
     </section>
   );
 }

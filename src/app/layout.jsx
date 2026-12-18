@@ -1,17 +1,37 @@
-import "@fontsource/playfair-display/400.css";
-import "@fontsource/playfair-display/500.css";
-import "@fontsource/playfair-display/400-italic.css";
-import "@fontsource/lato/300.css";
-import "@fontsource/lato/400.css";
-import "@fontsource/lato/700.css";
+import "@fontsource/jost/400.css";
+import "@fontsource/jost/500.css";
+import "@fontsource/jost/600.css";
 import "@/styles/global.css";
 import "@/styles/animations.css";
-import { business } from "@/data/business";
+import { SITE_URL } from "@/data/business";
+
+const title = "Sangam Events | Wedding & Event Decor in Mysore";
+const description =
+  "Sangam Events in Mysore offers wedding and event decor, furniture, sound and lighting. Call 7483458246 or chat on WhatsApp.";
 
 export const metadata = {
-  title: `${business.name} | Decor, Furniture, Sounds & Lightings in Mysore`,
-  description:
-    "Sangam Events creates beautifully designed celebrations in Mysore with decor, furniture, sounds and lightings.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  keywords: [
+    "event decorators in Mysore",
+    "wedding decoration Mysore",
+    "stage decoration Mysore",
+    "event lighting Mysore",
+    "sound system rental Mysore",
+    "event furniture rental Mysore",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Sangam Events",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
 };
 
 export const viewport = { themeColor: "#FCF9EE" };
