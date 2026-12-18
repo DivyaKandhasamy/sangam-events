@@ -1,4 +1,4 @@
-# Sangam Events website
+# sangam events & weddings website
 
 Next.js 15 + Tailwind 4 + GSAP/ScrollTrigger + Lenis.
 

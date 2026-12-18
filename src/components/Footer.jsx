@@ -16,7 +16,7 @@ export default function Footer() {
             href="https://www.instagram.com/sangam_events_weddings?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Sangam Events on Instagram"
+            aria-label="sangam events & weddings on Instagram"
             className="mt-5 inline-flex text-ivory/75 transition-colors duration-300 hover:text-gold-soft"
           >
             <svg
@@ -94,7 +94,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-16 flex max-w-[1180px] flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/55 sm:flex-row sm:items-center sm:justify-between">
-        <p>© Sangam Events. All rights reserved.</p>
+        <p>© sangam events & weddings. All rights reserved.</p>
         <p>
           Made with <span aria-label="love">❤️</span> by{" "}
           <a

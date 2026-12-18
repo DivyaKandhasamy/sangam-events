@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export default function GalleryLightbox({ current, close, step }) {
   return (
     <div
@@ -26,12 +28,14 @@ export default function GalleryLightbox({ current, close, step }) {
         ‹
       </button>
       <figure className="max-h-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={current.src}
           alt={current.alt}
+          width={current.width}
+          height={current.height}
+          sizes="(max-width: 768px) 90vw, 1024px"
+          quality={70}
           loading="lazy"
-          decoding="async"
           className="max-h-[82vh] w-auto max-w-full rounded-[15px] object-contain"
         />
         <figcaption className="mt-3 text-center text-sm text-ivory/70">{current.alt}</figcaption>

@@ -24,7 +24,7 @@ export default function About() {
         </h2>
         <span data-rule className="mx-auto mt-10 block h-px w-20 bg-gold" />
         <p data-reveal className="mt-10 text-base text-muted md:text-lg">
-          At Sangam Events in Mysore, we believe that the atmosphere of a celebration is created through
+          At sangam events & weddings in Mysore, we believe that the atmosphere of a celebration is created through
           thoughtful design, beautiful spaces, and the right details. From decor and furniture to
           sound and lighting, we bring together the elements that make every event feel special.
         </p>

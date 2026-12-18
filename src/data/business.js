@@ -3,7 +3,7 @@ const phoneDigits = "7483458246";
 export const SITE_URL = "https://your-domain.com"; // TODO: replace with the live domain
 
 export const business = {
-  name: "Sangam Events",
+  name: "sangam events & weddings",
   tagline: "Creating beautiful moments, designed to be remembered.",
   location: "Mysore, Karnataka, India",
   phoneDisplay: phoneDigits,

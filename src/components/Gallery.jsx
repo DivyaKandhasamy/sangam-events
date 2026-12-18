@@ -84,7 +84,7 @@ export default function Gallery() {
                 <Img
                   src={item.src}
                   alt={item.alt}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 58.333vw, 746px"
+                  sizes="(max-width: 768px) 90vw, (max-width: 1280px) 58vw, 746px"
                 />
               </button>
             </li>

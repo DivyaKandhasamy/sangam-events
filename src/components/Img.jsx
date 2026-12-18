@@ -1,17 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 /**
- * Plain <img> with lazy loading, fixed aspect handled by the parent, and a
- * soft champagne placeholder if the temporary remote photo fails to load.
+ * Responsive image with a soft champagne placeholder if the photo fails.
  */
-export default function Img({ src, alt, className = "", eager = false, onLoad, ...rest }) {
+export default function Img({
+  src,
+  alt,
+  className = "",
+  sizes = "100vw",
+  priority = false,
+  quality = 70,
+  onLoad,
+  onError,
+  fetchPriority,
+  ...rest
+}) {
   const [failed, setFailed] = useState(false);
   const ref = useRef(null);
 
-  // The error event can fire before hydration, so check an already-failed load.
   useEffect(() => {
+    setFailed(false);
     const el = ref.current;
     if (el && el.complete && el.naturalWidth === 0) setFailed(true);
   }, [src]);
@@ -21,26 +32,34 @@ export default function Img({ src, alt, className = "", eager = false, onLoad, .
       <div
         role="img"
         aria-label={alt}
-        className={`h-full w-full bg-gradient-to-br from-champagne via-gold-soft/40 to-champagne ${className}`}
+        className={`relative h-full w-full bg-gradient-to-br from-champagne via-gold-soft/40 to-champagne ${className}`}
       />
     );
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      ref={ref}
-      src={src}
-      alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      onError={() => setFailed(true)}
-      onLoad={(event) => {
-        onLoad?.(event);
-        window.__sangamRefreshScrollTrigger?.();
-      }}
-      className={`h-full w-full object-cover ${className}`}
-      {...rest}
-    />
+    <span className="relative block h-full w-full">
+      <Image
+        ref={ref}
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        quality={quality}
+        priority={priority}
+        loading={priority ? undefined : "lazy"}
+        fetchPriority={fetchPriority || (priority ? "high" : "auto")}
+        onError={(event) => {
+          setFailed(true);
+          onError?.(event);
+        }}
+        onLoad={(event) => {
+          onLoad?.(event);
+          window.__sangamRefreshScrollTrigger?.();
+        }}
+        className={`object-cover ${className}`}
+        {...rest}
+      />
+    </span>
   );
 }

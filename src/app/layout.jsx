@@ -5,9 +5,9 @@ import "@/styles/global.css";
 import "@/styles/animations.css";
 import { SITE_URL } from "@/data/business";
 
-const title = "Sangam Events | Wedding & Event Decor in Mysore";
+const title = "sangam events & weddings | Wedding & Event Decor in Mysore";
 const description =
-  "Sangam Events in Mysore offers wedding and event decor, furniture, sound and lighting. Call 7483458246 or chat on WhatsApp.";
+  "sangam events & weddings in Mysore offers wedding and event decor, furniture, sound and lighting. Call 7483458246 or chat on WhatsApp.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,7 +26,7 @@ export const metadata = {
     title,
     description,
     url: "/",
-    siteName: "Sangam Events",
+    siteName: "sangam events & weddings",
     locale: "en_IN",
     type: "website",
   },

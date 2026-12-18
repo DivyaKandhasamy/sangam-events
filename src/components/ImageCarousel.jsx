@@ -40,9 +40,7 @@ export default function ImageCarousel() {
                   <Img
                     src={image.src}
                     alt={isDuplicate ? "" : image.alt}
-                    eager={!isDuplicate && index < 3}
-                    sizes="(max-width: 639px) 200px, (max-width: 1023px) 240px, 260px"
-                    className="h-full w-full object-cover"
+                    sizes="260px"
                   />
                 </li>
               ))}

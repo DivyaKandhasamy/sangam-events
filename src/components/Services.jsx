@@ -86,7 +86,7 @@ export default function Services() {
                     <Img
                       src={service.image}
                       alt={service.alt}
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 90vw, 50vw"
                     />
                   </div>
                 </div>

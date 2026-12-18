@@ -6,7 +6,7 @@ export default function WhatsAppButton() {
       href={business.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Sangam Events on WhatsApp"
+      aria-label="Chat with sangam events & weddings on WhatsApp"
       className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-night text-gold-soft shadow-[0_6px_20px_rgb(41_37_31/0.22)] transition-all duration-300 hover:scale-105 hover:bg-gold hover:text-night sm:right-6 sm:bottom-6"
     >
       <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">

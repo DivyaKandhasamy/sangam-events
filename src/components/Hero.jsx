@@ -10,29 +10,44 @@ import Img from "@/components/Img";
 export default function Hero() {
   const scope = useRef(null);
   const [canPlayVideo, setCanPlayVideo] = useState(false);
+  const [windowLoaded, setWindowLoaded] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const showVideo = canPlayVideo && Boolean(media.heroVideo) && !videoFailed;
+  const showVideo = canPlayVideo && windowLoaded && Boolean(media.heroVideo) && !videoFailed;
 
   useEffect(() => {
     const connection = navigator.connection;
     const updateVideoEligibility = () => {
-      setCanPlayVideo(!connection?.saveData);
+      const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
+      setCanPlayVideo(!isSmallScreen && !connection?.saveData);
     };
 
     updateVideoEligibility();
+    window.addEventListener("resize", updateVideoEligibility);
     connection?.addEventListener?.("change", updateVideoEligibility);
     return () => {
+      window.removeEventListener("resize", updateVideoEligibility);
       connection?.removeEventListener?.("change", updateVideoEligibility);
     };
+  }, []);
+
+  useEffect(() => {
+    const markWindowLoaded = () => setWindowLoaded(true);
+    if (document.readyState === "complete") {
+      markWindowLoaded();
+      return undefined;
+    }
+
+    window.addEventListener("load", markWindowLoaded, { once: true });
+    return () => window.removeEventListener("load", markWindowLoaded);
   }, []);
 
   useReveal(scope, ({ gsap, mobile }) => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.fromTo("[data-overlay]", { opacity: 0.9 }, { opacity: 1, duration: 1.2 }, 0)
-      .fromTo("[data-hero='eyebrow']", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 0.35)
-      .fromTo("[data-hero='line']", { opacity: 0, y: mobile ? 28 : 44 }, { opacity: 1, y: 0, duration: 1, stagger: 0.18 }, 0.55)
-      .fromTo("[data-hero='text']", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 1.15)
-      .fromTo("[data-hero='cta']", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 }, 1.4)
+      .fromTo("[data-hero='eyebrow']", { y: 8 }, { y: 0, duration: 0.7 }, 0.35)
+      .fromTo("[data-hero='line']", { y: mobile ? 10 : 16 }, { y: 0, duration: 1, stagger: 0.18 }, 0.55)
+      .fromTo("[data-hero='text']", { y: 8 }, { y: 0, duration: 0.8 }, 1.15)
+      .fromTo("[data-hero='cta']", { y: 8 }, { y: 0, duration: 0.7, stagger: 0.12 }, 1.4)
       .fromTo("[data-hero='cue']", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 2.1);
   });
 
@@ -57,7 +72,15 @@ export default function Hero() {
             onError={() => setVideoFailed(true)}
           />
         ) : (
-          <Img src={media.heroFallback} alt="" eager fetchPriority="high" aria-hidden="true" />
+          <Img
+            src={media.heroFallback}
+            alt=""
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            quality={60}
+            aria-hidden="true"
+          />
         )}
         <div
           data-overlay
@@ -66,26 +89,26 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-6 pt-28 pb-28 md:px-10">
-        <p data-reveal data-hero="eyebrow" className="eyebrow !text-gold-soft">
+        <p data-hero="eyebrow" className="eyebrow !text-gold-soft">
           Event Design • Decor • Production
         </p>
 
         <h1 className="mt-6 text-[2.4rem] font-medium sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
-          <span data-reveal data-hero="line" className="block lg:whitespace-nowrap">Creating Beautiful Moments,</span>
-          <span data-reveal data-hero="line" className="block text-gold-soft lg:whitespace-nowrap">Designed to Be Remembered.</span>
+          <span data-hero="line" className="block lg:whitespace-nowrap">Creating Beautiful Moments,</span>
+          <span data-hero="line" className="block text-gold-soft lg:whitespace-nowrap">Designed to Be Remembered.</span>
         </h1>
 
-        <p data-reveal data-hero="text" className="mt-7 max-w-xl text-base text-ivory/85 md:text-lg">
-          From thoughtfully designed spaces to beautiful lighting and sound, Sangam Events brings
+        <p data-hero="text" className="mt-7 max-w-xl text-base text-ivory/85 md:text-lg">
+          From thoughtfully designed spaces to beautiful lighting and sound, sangam events & weddings brings
           every celebration to life with creativity, elegance, and attention to detail.
         </p>
-        <p data-reveal data-hero="text" className="mt-2 text-base text-ivory/85 md:text-lg">
+        <p data-hero="text" className="mt-2 text-base text-ivory/85 md:text-lg">
           Wedding and event decor in Mysore.
         </p>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
           <a
-            data-reveal data-hero="cta"
+            data-hero="cta"
             href="#work"
             onClick={(e) => {
               e.preventDefault();
@@ -99,7 +122,7 @@ export default function Hero() {
             href={business.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            data-reveal data-hero="cta"
+            data-hero="cta"
             className="inline-block border border-ivory/70 px-8 py-4 text-center text-[0.75rem] tracking-[0.2em] text-ivory uppercase transition-colors duration-300 hover:bg-ivory hover:text-night"
           >
             Let&apos;s Plan Your Event

@@ -113,7 +113,7 @@ export default function VideoShowcase() {
               controls={isPlaying}
               playsInline
               preload="metadata"
-              aria-label="Sangam Events celebration showcase"
+              aria-label="sangam events & weddings celebration showcase"
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               onEnded={() => setIsPlaying(false)}
@@ -214,7 +214,7 @@ export default function VideoShowcase() {
               </svg>
             </div>
             <p className="mt-6 text-center text-xs tracking-[0.14em] text-muted">
-              Placeholder frame. Sangam Events video coming soon.
+              Placeholder frame. sangam events & weddings video coming soon.
             </p>
           </>
         )}
